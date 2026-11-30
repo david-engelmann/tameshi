@@ -89,7 +89,11 @@ tameshi validate-ruling \
   --pack /tmp/tm-demo/packs/002-unit-checks.json \
   --ruling /tmp/tm-demo/rulings/ruling-unit-checks.json \
   --body /tmp/tm-demo/rulings/ruling-unit-checks.md
+
+cat /tmp/tm-demo/rulings/ruling-unit-checks.md
 ```
+
+The three `tameshi` commands print nothing when they succeed. The last line prints the ruling body that `tameshi rule` wrote.
 
 ```markdown
 # Ruling for unit checks
@@ -128,6 +132,31 @@ This ruling is unsigned. A human signs it outside the tool before the pull reque
 ```
 
 By contrast, `001-style-checks.json` holds `0` scored `canaryfield` defects (`30` required), so `tameshi assemble` marks `"below_floor": true` (`canary_shortfall: 30`) and `tameshi rule` refuses to issue a ruling on it.
+
+```sh
+tameshi rule \
+  --pack /tmp/tm-demo/packs/001-style-checks.json \
+  --ruling quarantine \
+  --expires 2027-03-01 \
+  --today 2027-01-30 \
+  --out /tmp/tm-demo/rulings
+```
+
+```text
+ruling refused for check style checks because the evidence is below the floor. the canary evidence leg holds 0 of 30 required scored planted defects and falls short by 30.
+```
+
+The refusal goes to standard error, the command exits `1`, and no ruling file is written.
+
+## Scope
+
+| Tameshi does | Tameshi does not |
+| --- | --- |
+| Assemble one evidence pack per check from local catchledger, canaryfield, and blindgate files | Run checks, plant defects, or collect CI history itself |
+| Refuse a ruling on a pack below 30 scored canary defects or 14 days of CI history, naming each shortfall | Rule on a check whose evidence is below that floor |
+| Write an unsigned ruling record and pull request body whose numbers all come from the pack | Sign rulings, open pull requests, or change branch protection |
+| Validate a pack against its inputs and a ruling against its pack | Judge changes, which is the job of verdictloop |
+| Work on local files only | Make network calls or delete files |
 
 ## Verification and Footprint
 
