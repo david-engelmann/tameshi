@@ -1,0 +1,1 @@
+ruling refused for check style checks because the evidence is below the floor. the canary evidence leg holds 0 of 30 required scored planted defects and falls short by 30.

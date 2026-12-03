@@ -12,6 +12,7 @@ Tameshi judges checks by assembling `catchledger` scorecards, `canaryfield` plan
 ## Handbook Contents
 
 - [Operator Guide](GUIDE.md) Step-by-step installation from GitHub, all four CLI doors, floor accounting, human sign-off workflow, and GitHub Actions verification.
+- [Examples](https://github.com/david-engelmann/tameshi/tree/main/examples) Synthetic inputs, committed packs and ruling, and a recorded assemble, rule, validate, and refusal run.
 - [Architecture](ARCHITECTURE.md) Multi-source pack assembly, 30-defect and 14-day floor evaluation, unsigned ruling invariants, parser bounds, and Gate Truth suite boundaries.
 - [Wire Formats](FORMATS.md) Deterministic JSON and Markdown schemas across `tameshi-pack/1`, `tameshi-pack/2`, `tameshi-decision/1`, and `tameshi-ruling/1`.
 - [Performance](PERFORMANCE.md) Measured synthetic throughput, latency charts, and reproducible `scripts/bench.py` harness.

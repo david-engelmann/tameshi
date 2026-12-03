@@ -24,3 +24,15 @@ No. Tameshi makes zero network calls and deletes nothing on disk. It emits `ruli
 ## Why did `tameshi validate-ruling` fail after human sign-off or Markdown edits?
 
 Two rules govern `validate-ruling`. First, in `ruling-<slug>.json`, human sign-off must update `"signature"` from `{"status": "unsigned", "signed_by": null, "signed_at": null}` to `{"status": "signed", "signed_by": "<reviewer>", "signed_at": "<timestamp>"}` (changing `signed_by` without setting `status` to `"signed"` is refused). Second, `validate-ruling --body` compares `ruling-<slug>.md` byte for byte against the canonical body rendered from the pack and ruling record, so keep `ruling-<slug>.md` verbatim when passing `--body` or omit `--body` when checking JSON fidelity alone.
+
+## Why did the assemble and rule commands print nothing?
+
+Every door exits `0` in silence on success. The ruling body is written to `ruling-<slug>.md` under `--out`. The [examples folder](https://github.com/david-engelmann/tameshi/tree/main/examples) records a live run whose printed body matches the committed `ruling-unit-checks.md`.
+
+## What does a refused kill ruling print?
+
+When `--ruling kill` is asked of a pack that does not carry a `kill` recommendation, the command exits `1` and prints this line to standard error.
+
+```text
+a kill ruling requires a decision record recommending kill in the pack
+```

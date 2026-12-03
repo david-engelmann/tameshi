@@ -116,6 +116,10 @@ tameshi validate-ruling \
   --body /tmp/tm-demo/rulings/ruling-unit-checks.md
 ```
 
+## Worked examples
+
+The [examples folder](https://github.com/david-engelmann/tameshi/tree/main/examples) holds the synthetic inputs, the committed packs, and the unsigned ruling used in this guide. It records a live assemble, rule, validate, and below-floor refusal, including the captured output of each run.
+
 ## GitHub Actions Ruling Audit Workflow
 
 Verify every committed ruling JSON and Markdown body in `examples/` (or your repository's rulings directory) against its matching evidence pack on pull requests.

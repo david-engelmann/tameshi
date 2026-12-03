@@ -89,7 +89,11 @@ tameshi validate-ruling \
   --pack /tmp/tm-demo/packs/002-unit-checks.json \
   --ruling /tmp/tm-demo/rulings/ruling-unit-checks.json \
   --body /tmp/tm-demo/rulings/ruling-unit-checks.md
+
+cat /tmp/tm-demo/rulings/ruling-unit-checks.md
 ```
+
+The three `tameshi` commands print nothing when they succeed. The last line prints the ruling body that `tameshi rule` wrote.
 
 ```markdown
 # Ruling for unit checks
@@ -129,6 +133,31 @@ This ruling is unsigned. A human signs it outside the tool before the pull reque
 
 By contrast, `001-style-checks.json` holds `0` scored `canaryfield` defects (`30` required), so `tameshi assemble` marks `"below_floor": true` (`canary_shortfall: 30`) and `tameshi rule` refuses to issue a ruling on it.
 
+```sh
+tameshi rule \
+  --pack /tmp/tm-demo/packs/001-style-checks.json \
+  --ruling quarantine \
+  --expires 2027-03-01 \
+  --today 2027-01-30 \
+  --out /tmp/tm-demo/rulings
+```
+
+```text
+ruling refused for check style checks because the evidence is below the floor. the canary evidence leg holds 0 of 30 required scored planted defects and falls short by 30.
+```
+
+The refusal goes to standard error, the command exits `1`, and no ruling file is written.
+
+## Scope
+
+| Tameshi does | Tameshi does not |
+| --- | --- |
+| Assemble one evidence pack per check from local catchledger, canaryfield, and blindgate files | Run checks, plant defects, or collect CI history itself |
+| Refuse a ruling on a pack below 30 scored canary defects or 14 days of CI history, naming each shortfall | Rule on a check whose evidence is below that floor |
+| Write an unsigned ruling record and pull request body whose numbers all come from the pack | Sign rulings, open pull requests, or change branch protection |
+| Validate a pack against its inputs and a ruling against its pack | Judge changes, which is the job of verdictloop |
+| Work on local files only | Make network calls or delete files |
+
 ## Verification and Footprint
 
 Run the full local gate on Linux (and package/lint checks on Linux or macOS).
@@ -159,7 +188,7 @@ cargo package --locked
 
 | Tool | Question answered | Primary evidence |
 | --- | --- | --- |
-| [deadgate](https://github.com/david-engelmann/deadgate) | Did the required check actually run? | Branch protection, workflow YAML, and job history |
+| [stillgate](https://github.com/david-engelmann/stillgate) | Did the required check actually run? | Branch protection, workflow YAML, and job history |
 | [finaltree](https://github.com/david-engelmann/finaltree) | What exact tree did the gate run on? | Working-tree SHA-256 fingerprint bound to stamped logs |
 | [blindgate](https://github.com/david-engelmann/blindgate) | What files did the gate actually read? | Linux `strace` descriptor and path reconstruction |
 | [hookdoctor](https://github.com/david-engelmann/hookdoctor) | Do hooks enforce their declared rules? | Hook definitions reconciled against execution denials |
@@ -187,7 +216,7 @@ cargo package --locked
 - Slice 2 accounts every pack against the evidence floor of 30 canaryfield-scored planted defects and 14 days of catchledger CI history, read as the span of each check own catch record timestamps, and marks a pack below the floor
 - Slice 2 generates the ruling pull request for a pack at or above the floor as a local ruling record in the format tameshi-ruling/1 and a body whose numbers all come from the pack, refuses a ruling below the floor naming each failed leg and its shortfall, and emits unsigned records only
 - Slice 2 is the Round 1 work increment and is built on a local branch, and the round closes only after audit and two-axis review and red team and owner approval
-- Round 2 completes the rename from keeporkill to tameshi across the tree, refuses any JSON document that carries the same key twice in one object under obligation TM2-2, and opens the Rust port with slice 1 under obligations PORT-1 to PORT-6, carrying the rendering and the document reader and the pack assembly and the ruling generation into a standard library only crate proven by fifty one recorded conformance cases against the landed Python, with the catchledger document reading and the command line staying Python in this slice for the reasons the contract states
+- Round 2 completes the tameshi name across the tree, refuses any JSON document that carries the same key twice in one object under obligation TM2-2, and opens the Rust port with slice 1 under obligations PORT-1 to PORT-6, carrying the rendering and the document reader and the pack assembly and the ruling generation into a standard library only crate proven by fifty one recorded conformance cases against the landed Python, with the catchledger document reading and the command line staying Python in this slice for the reasons the contract states
 - Round 3 opens the second Rust port slice under obligations PORT2-1 to PORT2-6, carrying the catchledger document reading whole into the crate, the pack and ledger validation and the ledger derivation under the read entry the pack assembly stands on, proven by one hundred further recorded conformance cases against the landed Python, and the slice is built on a local branch and the round closes only after audit and two-axis review and red team and owner approval, with the command line and the package front doors staying Python for the reasons the contract states
 - Round 6 lands slice 4, the ruling record validation, reading a ruling record back against the pack it was ruled from and refusing it when any field the pack decides stands unfaithful, through a library reading and a fourth door, with the signature block read for shape and consistency alone because rulings stay human signed
 - Round 5 lands slice 3, the decision record and the kill ruling, carrying a recorded decision model recommendation into the pack as tameshi-pack/2 and issuing a kill ruling only above the floor on a pack that recommends it, with one live decision run over a synthetic pack standing in the examples

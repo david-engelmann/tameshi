@@ -10,7 +10,7 @@ In most repositories, required status checks are one-way doors. Once added to br
 | GitHub branch protection UI | Toggle required status checks | No | Required or absent only | Manual click, no evidence receipt | Cloud UI |
 | Ad-hoc workflow deletion PRs | Delete slow `.github/workflows` jobs | No | Deleted immediately | Code review without structured floor | Manual |
 | **verdictloop** (sibling portfolio repo) | Rulings on individual code *changes* | Change-level evidence | Merge or hold per change | Change-level workflow | Yes |
-| **greenharvest** (sibling Gate Truth repo) | Individual *test cases* inside one suite | Unique-catcher holdout block | Surviving vs `suitediet-quarantine/1` | Deletes nothing | Yes |
+| **greenharvest** (sibling Gate Truth repo) | Individual *test cases* inside one suite | Unique-catcher holdout block | Surviving vs `greenharvest-quarantine/1` | Deletes nothing | Yes |
 
 ## Boundary Within the Gate Truth Suite
 
