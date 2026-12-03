@@ -14,6 +14,21 @@
 //! records and deterministic Markdown pull request bodies, and
 //! validates signed or unsigned rulings and bodies against their
 //! originating packs.
+//!
+//! The command line is the usual door. [`assemble_packs`] builds one
+//! pack per check, [`generate_ruling`] writes an unsigned ruling only
+//! when the pack meets the floor, and [`validate_ruling`] checks a
+//! ruling against its pack. Worked command-line examples with captured
+//! output stand in the `examples` folder of the repository.
+//!
+//! A successful `tameshi assemble`, `tameshi rule`, `tameshi validate`,
+//! and `tameshi validate-ruling` print nothing. A below-floor
+//! `tameshi rule` exits 1 and prints a shortfall line, as in the
+//! recorded run over the committed style-checks pack:
+//!
+//! ```text
+//! ruling refused for check style checks because the evidence is below the floor. the canary evidence leg holds 0 of 30 required scored planted defects and falls short by 30.
+//! ```
 
 pub mod dates;
 pub mod errors;

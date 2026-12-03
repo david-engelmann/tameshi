@@ -23,6 +23,8 @@ The commands below run from the root of the repo.
 | `packs/002-unit-checks.json` | The assembled pack for unit checks, at the floor |
 | `ruling-unit-checks.json` | An unsigned quarantine ruling for unit checks |
 | `ruling-unit-checks.md` | The pull request body rendered from that ruling |
+| `refusal.txt` | Captured standard error of a below-floor `tameshi rule` |
+| `kill-refusal.txt` | Captured standard error of `--ruling kill` on a pack that recommends `keep` |
 
 ## Assemble, rule, and validate
 
@@ -113,7 +115,7 @@ tameshi rule \
 ruling refused for check style checks because the evidence is below the floor. the canary evidence leg holds 0 of 30 required scored planted defects and falls short by 30.
 ```
 
-The refusal goes to standard error, the command exits `1`, and no ruling file is written.
+The refusal goes to standard error, the command exits `1`, and no ruling file is written. The same line stands captured in `refusal.txt` in this folder.
 
 ## Decision pack
 
@@ -123,6 +125,6 @@ When `tameshi assemble` is also given `--decision examples/decision-unit-checks.
 a kill ruling requires a decision record recommending kill in the pack
 ```
 
-`tameshi rule --ruling keep` on the same pack succeeds and writes an unsigned keep ruling.
+The same line stands captured in `kill-refusal.txt` in this folder. `tameshi rule --ruling keep` on the same pack succeeds and writes an unsigned keep ruling.
 
 The [Operator Guide](../docs/GUIDE.md) walks through human sign-off and CI validation of committed rulings.
