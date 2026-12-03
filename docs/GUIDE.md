@@ -118,7 +118,7 @@ tameshi validate-ruling \
 
 ## Worked examples
 
-The [examples folder](../examples/README.md) holds the synthetic inputs, the committed packs, and the unsigned ruling used in this guide. It records a live assemble, rule, validate, and below-floor refusal, including the captured output of each run.
+The [examples folder](https://github.com/david-engelmann/tameshi/tree/main/examples) holds the synthetic inputs, the committed packs, and the unsigned ruling used in this guide. It records a live assemble, rule, validate, and below-floor refusal, including the captured output of each run.
 
 ## GitHub Actions Ruling Audit Workflow
 
